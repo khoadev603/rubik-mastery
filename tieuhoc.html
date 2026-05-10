@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thầy Khoa Rubik Academy - Giải Mã Rubik</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;family=Space+Grotesk:wght@300;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#4f378a",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#1d1b20",
+                    "primary-fixed": "#e9ddff",
+                    "on-primary-fixed": "#22005d",
+                    "surface": "#fdf7ff",
+                    "background": "#fdf7ff",
+                    "surface-container-low": "#f8f2fa",
+                    "tertiary-fixed": "#ffdf93",
+                    "surface-container-highest": "#e6e0e9",
+                    "inverse-on-surface": "#f5eff7",
+                    "on-secondary-fixed-variant": "#4b4263",
+                    "secondary-fixed-dim": "#cdc0e9",
+                    "on-tertiary-container": "#503d00",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#f2ecf4",
+                    "on-tertiary-fixed": "#241a00",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#645a7d",
+                    "surface-tint": "#6750a4",
+                    "secondary": "#63597c",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#ece6ee",
+                    "primary-fixed-dim": "#cfbcff",
+                    "tertiary-fixed-dim": "#e7c365",
+                    "primary-container": "#6750a4",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#594400",
+                    "on-background": "#1d1b20",
+                    "surface-dim": "#ded8e0",
+                    "inverse-surface": "#322f35",
+                    "on-primary-container": "#e0d2ff",
+                    "outline": "#7a7582",
+                    "on-surface-variant": "#494551",
+                    "tertiary-container": "#c9a74d",
+                    "on-secondary-fixed": "#1f1635",
+                    "secondary-container": "#e1d4fd",
+                    "outline-variant": "#cbc4d2",
+                    "inverse-primary": "#cfbcff",
+                    "surface-bright": "#fdf7ff",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#4f378a",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#765b00",
+                    "secondary-fixed": "#e9ddff",
+                    "surface-variant": "#e6e0e9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Rubik"],
+                    "display-speed": ["Space Grotesk"],
+                    "label-mono": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "700"}],
+                    "display-speed": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-mono": ["14px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                    "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .story-shadow {
+            box-shadow: 0 4px 0 0 rgba(79, 55, 138, 0.3);
+        }
+        .story-shadow:active {
+            box-shadow: 0 0px 0 0 rgba(79, 55, 138, 0.3);
+            transform: translateY(4px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface dark:bg-background text-on-surface dark:text-on-background font-display-lg overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-margin-mobile md:px-gutter h-16 w-full z-50 sticky top-0 bg-surface dark:bg-background border-b border-outline-variant dark:border-none shadow-sm dark:shadow-[0_0_15px_rgba(231,195,101,0.2)]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-tertiary-fixed" data-icon="grid_view">grid_view</span>
+<span class="font-display-speed text-headline-md font-bold tracking-tighter text-primary dark:text-tertiary-fixed">CUBE MASTERY</span>
+</div>
+<div class="hidden md:flex gap-stack-lg items-center">
+<a class="text-primary dark:text-tertiary-fixed border-b-4 border-primary dark:border-tertiary-fixed h-16 flex items-center px-2" href="#">Learn</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors px-4 py-2 rounded-lg" href="#">Roadmap</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors px-4 py-2 rounded-lg" href="#">Timer</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-on-secondary-fixed-variant" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<main class="max-w-container-max mx-auto">
+<!-- Hero Section -->
+<section class="relative px-margin-mobile pt-stack-lg pb-24 md:py-24 overflow-hidden">
+<div class="flex flex-col md:flex-row items-center gap-stack-lg relative z-10">
+<div class="md:w-1/2 space-y-stack-md text-center md:text-left">
+<span class="inline-block px-4 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label-mono text-label-mono">HỌC MÀ CHƠI - KHƠI TƯ DUY</span>
+<h1 class="font-display-lg text-display-lg text-primary dark:text-primary-fixed-dim">
+                        Giải Mã Rubik - Vui Chơi Mở Khóa Tư Duy! 🚀
+                    </h1>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant">
+                        Khám phá thế giới sắc màu cùng Thầy Khoa. Biến những khối vuông phức tạp thành những câu chuyện cổ tích kỳ diệu dễ hiểu cho bé.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-xl font-bold story-shadow active:scale-95 transition-all text-body-lg">
+                            Đăng ký cho bé trải nghiệm miễn phí
+                        </button>
+<button class="border-2 border-primary text-primary px-8 py-4 rounded-xl font-bold hover:bg-primary-container/10 transition-all text-body-lg">
+                            Xem lộ trình học
+                        </button>
+</div>
+</div>
+<div class="md:w-1/2 relative">
+<div class="w-full aspect-square rounded-[3rem] bg-gradient-to-tr from-primary-container to-tertiary-container overflow-hidden story-shadow">
+<img alt="Rubik Cube" class="w-full h-full object-cover mix-blend-overlay opacity-80" data-alt="A joyful and vibrant portrait of a young child smiling brightly while holding a colorful 3x3 Rubik's cube. The scene is set in a modern, sunlit playroom with soft-focus primary colored toys in the background. The lighting is warm and inviting, creating a cheerful Story Mode aesthetic. The overall mood is one of discovery, happiness, and creative learning, with high-saturation colors and friendly, rounded visual elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGnFd14LlDKlxpB9TYzSwltJNLnCaZ4u0fRQQTPx18hM9pY1sH0PCJjTzKZwLP_SDxa2_DN1f15R5OJqIsoSnQi65OZlB-Iw2ETNvTv3GW_eMVyNFUDAWzQhC1THACpKSJ62ZgpIT3bG3IV4h3Ru5Kd-2l58iTEnHoLAgkNZa2SQEMkn8u46J4vWA4SR3Jq_yMLmveZIzXIav1e1u-TqU0_2qgrVFNsot0hJDzQDmHUdqqfoo65Z-2y-IDTEW-fbMlh3luR5UGOBk"/>
+</div>
+<!-- Floating elements -->
+<div class="absolute -top-6 -right-6 w-24 h-24 bg-tertiary-fixed rounded-2xl rotate-12 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-4xl text-on-tertiary-fixed" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div class="absolute -bottom-6 -left-6 w-20 h-20 bg-secondary-fixed rounded-full flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-3xl text-on-secondary-fixed" data-icon="star">star</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Storytelling Method Section -->
+<section class="bg-surface-container-low dark:bg-surface-dim py-24 px-margin-mobile">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-headline-md text-primary dark:text-primary-fixed mb-4">Phương Pháp Học Có Gì Đặc Biệt?</h2>
+<p class="max-w-2xl mx-auto font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant">
+                    Chúng tôi không dạy công thức khô khan. Chúng tôi kể những câu chuyện để bé ghi nhớ một cách tự nhiên nhất.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg">
+<div class="bg-surface p-8 rounded-3xl story-shadow border border-outline-variant flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-error-container rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-error-container text-3xl" data-icon="auto_stories">auto_stories</span>
+</div>
+<h3 class="text-headline-md mb-2 font-bold text-on-surface">Cổ Tích Hóa</h3>
+<p class="text-on-surface-variant font-body-lg">Mỗi bước xoay là một hành trình của nhân vật: Thỏ trắng, Cá vàng, hay Em bé tìm đường về nhà.</p>
+</div>
+<div class="bg-surface p-8 rounded-3xl story-shadow border border-outline-variant flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-primary-container rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-primary-container text-3xl" data-icon="psychology">psychology</span>
+</div>
+<h3 class="text-headline-md mb-2 font-bold text-on-surface">Tư Duy Hình Khối</h3>
+<p class="text-on-surface-variant font-body-lg">Giúp bé phát triển khả năng tưởng tượng không gian 3D thông qua việc quan sát các mặt màu sắc.</p>
+</div>
+<div class="bg-surface p-8 rounded-3xl story-shadow border border-outline-variant flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-tertiary-container rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-tertiary-container text-3xl" data-icon="celebration">celebration</span>
+</div>
+<h3 class="text-headline-md mb-2 font-bold text-on-surface">Vui Là Chính</h3>
+<p class="text-on-surface-variant font-body-lg">Mỗi khi hoàn thành 1 mặt hoặc 1 tầng, bé sẽ nhận được những huy hiệu ảo cực kỳ đáng yêu.</p>
+</div>
+</div>
+</section>
+<!-- Roadmap Section -->
+<section class="py-24 px-margin-mobile">
+<h2 class="font-display-lg text-headline-md text-center mb-16 text-primary dark:text-primary-fixed">Lộ Trình 6 Buổi Chinh Phục Rubik</h2>
+<div class="relative max-w-4xl mx-auto">
+<!-- Path Line (Desktop) -->
+<div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-dashed border-l-4 border-dashed border-primary-container/30 -translate-x-1/2"></div>
+<div class="space-y-12">
+<!-- Session 1 -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:even:flex-row-reverse">
+<div class="md:w-1/2 flex justify-center md:justify-end md:even:justify-start">
+<div class="bg-surface-container p-6 rounded-2xl story-shadow w-full max-w-sm border-2 border-primary-container">
+<div class="flex items-center gap-4 mb-2">
+<span class="font-label-mono text-primary font-bold">BUỔI 1</span>
+<h4 class="font-bold text-xl">Xin chào Rubik</h4>
+</div>
+<p class="text-on-surface-variant">Làm quen với người bạn 6 màu, học cách xoay các tầng cơ bản.</p>
+</div>
+</div>
+<div class="relative z-10 w-16 h-16 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-xl shadow-lg shrink-0">
+<span class="material-symbols-outlined" data-icon="waving_hand">waving_hand</span>
+</div>
+<div class="md:w-1/2"></div>
+</div>
+<!-- Session 2 -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:even:flex-row-reverse">
+<div class="md:w-1/2 flex justify-center md:justify-end md:even:justify-start">
+<div class="bg-surface-container p-6 rounded-2xl story-shadow w-full max-w-sm border-2 border-tertiary-container">
+<div class="flex items-center gap-4 mb-2">
+<span class="font-label-mono text-tertiary font-bold">BUỔI 2</span>
+<h4 class="font-bold text-xl">Đưa em bé về nhà</h4>
+</div>
+<p class="text-on-surface-variant">Hoàn thành mặt trắng đầu tiên - Câu chuyện về những em bé tìm đúng nhà của mình.</p>
+</div>
+</div>
+<div class="relative z-10 w-16 h-16 bg-tertiary-container text-on-tertiary-container rounded-full flex items-center justify-center font-bold text-xl shadow-lg shrink-0">
+<span class="material-symbols-outlined" data-icon="child_care">child_care</span>
+</div>
+<div class="md:w-1/2"></div>
+</div>
+<!-- Session 3 -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:even:flex-row-reverse">
+<div class="md:w-1/2 flex justify-center md:justify-end md:even:justify-start">
+<div class="bg-surface-container p-6 rounded-2xl story-shadow w-full max-w-sm border-2 border-secondary-container">
+<div class="flex items-center gap-4 mb-2">
+<span class="font-label-mono text-secondary font-bold">BUỔI 3</span>
+<h4 class="font-bold text-xl">Thỏ đi chơi xa</h4>
+</div>
+<p class="text-on-surface-variant">Giải quyết tầng 2 - Chú thỏ đi dạo qua các lùm cây màu sắc.</p>
+</div>
+</div>
+<div class="relative z-10 w-16 h-16 bg-secondary text-on-secondary rounded-full flex items-center justify-center font-bold text-xl shadow-lg shrink-0">
+<span class="material-symbols-outlined" data-icon="cruelty_free">cruelty_free</span>
+</div>
+<div class="md:w-1/2"></div>
+</div>
+<!-- Session 4 -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:even:flex-row-reverse">
+<div class="md:w-1/2 flex justify-center md:justify-end md:even:justify-start">
+<div class="bg-surface-container p-6 rounded-2xl story-shadow w-full max-w-sm border-2 border-primary-container">
+<div class="flex items-center gap-4 mb-2">
+<span class="font-label-mono text-primary font-bold">BUỔI 4</span>
+<h4 class="font-bold text-xl">Con cá</h4>
+</div>
+<p class="text-on-surface-variant">Lật mặt vàng - Kỹ thuật "Con cá" huyền thoại để hoàn thiện tầng cuối.</p>
+</div>
+</div>
+<div class="relative z-10 w-16 h-16 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center font-bold text-xl shadow-lg shrink-0">
+<span class="material-symbols-outlined" data-icon="set_meal">set_meal</span>
+</div>
+<div class="md:w-1/2"></div>
+</div>
+<!-- Session 5 -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:even:flex-row-reverse">
+<div class="md:w-1/2 flex justify-center md:justify-end md:even:justify-start">
+<div class="bg-surface-container p-6 rounded-2xl story-shadow w-full max-w-sm border-2 border-error-container">
+<div class="flex items-center gap-4 mb-2">
+<span class="font-label-mono text-error font-bold">BUỔI 5</span>
+<h4 class="font-bold text-xl">Bứt tốc</h4>
+</div>
+<p class="text-on-surface-variant">Hoàn thành cả khối Rubik và học cách tối ưu các bước xoay.</p>
+</div>
+</div>
+<div class="relative z-10 w-16 h-16 bg-error text-on-error rounded-full flex items-center justify-center font-bold text-xl shadow-lg shrink-0">
+<span class="material-symbols-outlined" data-icon="speed">speed</span>
+</div>
+<div class="md:w-1/2"></div>
+</div>
+<!-- Session 6 -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:even:flex-row-reverse">
+<div class="md:w-1/2 flex justify-center md:justify-end md:even:justify-start">
+<div class="bg-surface-container p-6 rounded-2xl story-shadow w-full max-w-sm border-2 border-tertiary-fixed">
+<div class="flex items-center gap-4 mb-2">
+<span class="font-label-mono text-tertiary font-bold">BUỔI 6</span>
+<h4 class="font-bold text-xl">Vinh danh Master</h4>
+</div>
+<p class="text-on-surface-variant">Giải Rubik trong thời gian ngắn và nhận chứng chỉ hoàn thành.</p>
+</div>
+</div>
+<div class="relative z-10 w-16 h-16 bg-tertiary-fixed text-on-tertiary-fixed rounded-full flex items-center justify-center font-bold text-xl shadow-lg shrink-0">
+<span class="material-symbols-outlined" data-icon="emoji_events">emoji_events</span>
+</div>
+<div class="md:w-1/2"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Instructor Section -->
+<section class="bg-primary-fixed dark:bg-surface-dim py-24 px-margin-mobile rounded-[3rem] mx-margin-mobile mb-24">
+<div class="flex flex-col md:flex-row items-center gap-stack-lg max-w-4xl mx-auto">
+<div class="w-48 h-48 rounded-full border-8 border-white overflow-hidden shadow-xl shrink-0">
+<img alt="Instructor Thầy Khoa" class="w-full h-full object-cover" data-alt="A friendly and warm portrait of a young man with a kind smile, wearing a professional yet casual indigo polo shirt. He is a Fullstack Software Engineer and Speedcuber, shown in a brightly lit, modern home office with books and Rubik's cubes on the shelves behind him. The lighting is soft and natural, emphasizing his approachable and encouraging nature. The visual style is clean and high-fidelity, aligning with the Story Mode aesthetic of the course." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuw17Nx8cxGOBwu_m1LlPBUk3gYw51Anez-6i-oncRsqLpztl5qfpnHKsDeLmhjYxsra0LXl1fFx9wNBmXGSJsiAIK6rHotSOPGX3qEodIZGUrg27ffWVqwyU6ionX6rnCwxjH1jKr_TrgEk1Qx44Jwk3XVCzvd4zD35Amab_4c5cGTcHKn_xoY7TYiNvmLvMxycp49y28OABN9Dnnf7yj4XMTc92TBq0_ayBs0uIbzcNouTYgXcoxI77rs5HlwT_EKoDkNa4ABJc"/>
+</div>
+<div class="text-center md:text-left space-y-4">
+<h2 class="text-headline-md font-bold text-on-primary-fixed">Người truyền lửa - Thầy Khoa</h2>
+<p class="font-label-mono text-on-primary-fixed-variant">Fullstack Software Engineer &amp; Speedcuber</p>
+<p class="font-body-lg text-on-primary-fixed-variant italic">
+                        "Chào các bậc phụ huynh và các bạn nhỏ! Mình tin rằng mỗi khối Rubik không chỉ là một món đồ chơi, mà là một bài toán logic đầy thú vị giúp rèn luyện sự kiên nhẫn và khả năng tập trung. Thầy rất mong được đồng hành cùng các con trên con đường chinh phục những khối màu!"
+                    </p>
+</div>
+</div>
+</section>
+<!-- Lead Magnet Section -->
+<section class="py-24 px-margin-mobile text-center">
+<div class="bg-gradient-to-br from-tertiary-container to-secondary-container p-12 rounded-[2rem] story-shadow max-w-4xl mx-auto relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="text-headline-md font-bold text-on-tertiary-container mb-6">Quà Tặng Đặc Biệt Cho Học Viên Mới</h2>
+<p class="font-body-lg text-on-tertiary-container mb-8">
+                        Đăng ký ngay hôm nay để nhận trọn bộ combo:
+                    </p>
+<div class="flex flex-col md:flex-row justify-center gap-8 mb-10">
+<div class="bg-white/50 backdrop-blur-md p-6 rounded-2xl flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="inventory_2">inventory_2</span>
+<div class="text-left">
+<p class="font-bold">Rubik 3x3 Xịn Xò</p>
+<p class="text-sm">Xoay cực mượt, không kẹt</p>
+</div>
+</div>
+<div class="bg-white/50 backdrop-blur-md p-6 rounded-2xl flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="menu_book">menu_book</span>
+<div class="text-left">
+<p class="font-bold">Sổ Tay Hình Ảnh</p>
+<p class="text-sm">In màu 100%, dễ hiểu</p>
+</div>
+</div>
+</div>
+<button class="bg-on-surface text-surface px-12 py-5 rounded-2xl font-bold text-xl hover:scale-105 transition-transform">
+                        NHẬN QUÀ &amp; TƯ VẤN NGAY
+                    </button>
+</div>
+<!-- Abstract decorations -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+<div class="absolute bottom-0 left-0 w-32 h-32 bg-primary/20 rounded-full -ml-16 -mb-16 blur-2xl"></div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-mobile flex flex-col md:flex-row justify-between items-center gap-stack-md bg-surface-container-lowest dark:bg-surface-dim border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-display-speed text-body-lg font-black text-on-surface dark:text-surface-bright">CUBE MASTERY</span>
+<p class="font-label-mono text-label-mono text-secondary dark:text-secondary-fixed-dim mt-2">© 2024 Cube Mastery Academy. Solve the Impossible.</p>
+</div>
+<div class="flex gap-stack-lg">
+<a class="font-label-mono text-label-mono text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-tertiary-fixed transition-colors" href="#">Privacy</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-tertiary-fixed transition-colors" href="#">Terms</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-tertiary-fixed transition-colors" href="#">Support</a>
+<a class="font-label-mono text-label-mono text-primary dark:text-tertiary-fixed underline" href="#">Coach Login</a>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-4 bg-surface-container dark:bg-surface-dim shadow-[0_-4px_10px_rgba(0,0,0,0.05)] dark:border-t dark:border-outline-variant rounded-t-xl">
+<div class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-4 py-1 active:translate-y-1 transition-all">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-mono text-[10px]">Learn</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed active:translate-y-1 transition-all">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-mono text-[10px]">Roadmap</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed active:translate-y-1 transition-all">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-label-mono text-[10px]">Timer</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed active:translate-y-1 transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-mono text-[10px]">Profile</span>
+</div>
+</nav>
+</body></html>

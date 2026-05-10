@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&amp;family=Space+Grotesk:wght@300;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#4f378a",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1d1b20",
+                        "primary-fixed": "#e9ddff",
+                        "on-primary-fixed": "#22005d",
+                        "surface": "#fdf7ff",
+                        "background": "#fdf7ff",
+                        "surface-container-low": "#f8f2fa",
+                        "tertiary-fixed": "#ffdf93",
+                        "surface-container-highest": "#e6e0e9",
+                        "inverse-on-surface": "#f5eff7",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "on-tertiary-container": "#503d00",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#f2ecf4",
+                        "on-tertiary-fixed": "#241a00",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#645a7d",
+                        "surface-tint": "#6750a4",
+                        "secondary": "#63597c",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#ece6ee",
+                        "primary-fixed-dim": "#cfbcff",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "primary-container": "#6750a4",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "on-background": "#1d1b20",
+                        "surface-dim": "#ded8e0",
+                        "inverse-surface": "#322f35",
+                        "on-primary-container": "#e0d2ff",
+                        "outline": "#7a7582",
+                        "on-surface-variant": "#494551",
+                        "tertiary-container": "#c9a74d",
+                        "on-secondary-fixed": "#1f1635",
+                        "secondary-container": "#e1d4fd",
+                        "outline-variant": "#cbc4d2",
+                        "inverse-primary": "#cfbcff",
+                        "surface-bright": "#fdf7ff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#4f378a",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#765b00",
+                        "secondary-fixed": "#e9ddff",
+                        "surface-variant": "#e6e0e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Rubik", "sans-serif"],
+                        "display-speed": ["Space Grotesk", "sans-serif"],
+                        "label-mono": ["JetBrains Mono", "monospace"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "700"}],
+                        "display-speed": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-mono": ["14px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neon-border {
+            box-shadow: 0 0 10px rgba(231, 195, 101, 0.3), inset 0 0 5px rgba(231, 195, 101, 0.2);
+        }
+        .glass-card {
+            background: rgba(31, 22, 53, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(203, 196, 210, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface dark:bg-background text-on-surface dark:text-on-background selection:bg-tertiary-fixed selection:text-on-tertiary-fixed">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-margin-mobile md:px-gutter h-16 w-full z-50 sticky top-0 bg-surface dark:bg-background border-b border-outline-variant dark:border-none shadow-sm dark:shadow-[0_0_15px_rgba(231,195,101,0.2)]">
+<div class="flex items-center gap-2 active:scale-95 transition-transform duration-100 cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="grid_view">grid_view</span>
+<h1 class="font-display-speed text-headline-md font-bold tracking-tighter text-primary dark:text-tertiary-fixed uppercase">CUBE MASTERY</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors p-2 rounded-full" data-icon="account_circle">account_circle</button>
+</div>
+</header>
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-20 pb-32 px-margin-mobile md:px-20 lg:px-40 flex flex-col items-center text-center">
+<div class="absolute inset-0 z-0 opacity-20 dark:opacity-40 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-tertiary-container rounded-full blur-[120px]"></div>
+</div>
+<div class="relative z-10 max-w-4xl">
+<span class="font-label-mono text-label-mono uppercase tracking-widest text-tertiary dark:text-tertiary-fixed-dim bg-tertiary/10 px-3 py-1 rounded mb-6 inline-block">System Version 2.0 // High School Edition</span>
+<h2 class="font-display-speed text-display-speed md:text-[64px] mb-8 leading-none">Chinh Phục Rubik 3x3 - Phá Bỏ Giới Hạn Tốc Độ! ⚡</h2>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant mb-12 max-w-2xl mx-auto">Nâng cấp tư duy logic, tối ưu hóa thuật toán và bứt phá giới hạn cá nhân cùng hệ thống đào tạo chuyên sâu chuẩn Speedcuber.</p>
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+<button class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-3 hover:scale-105 transition-transform shadow-lg shadow-primary/20">
+                        Đăng ký Test trình độ &amp; Nhận lộ trình Sub-2 ngay
+                        <span class="material-symbols-outlined" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</button>
+</div>
+</div>
+<!-- Hero Image / Visual -->
+<div class="mt-20 w-full max-w-5xl aspect-video rounded-2xl glass-card overflow-hidden neon-border relative">
+<img alt="Speedcuber Hands" class="w-full h-full object-cover grayscale brightness-75 contrast-125" data-alt="A professional speedcuber's hands in high-speed motion, captured with a slight motion blur as they manipulate a high-performance Rubik's cube. The scene is set in a dark-mode technical laboratory environment with neon cyan and amber light trails reflecting off the cube's surfaces. The lighting is dramatic and moody, emphasizing the mechanical precision of the fingers. The aesthetic is modern, tech-forward, and high-performance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV5s9vNoDZRNwztoBk6-E1G8uxxNwNSWl8P1wWSWdZqSpxzzQwe0WLgUM4Xa2LbDjdCoESbUXa1ZkZQaBp3weS2ZCq5afu1mkLs4Tv9RLDG-MfLCZ5_wsipguIYpV5Vz3zPQBBI1WPj-GbVwKAZm7h4fjaPq5M2eA-ieGl1AEeiwMQXb-T3H990AemeOPIz5fyo0I0fwQnMs51w2E11MRrtENGTV85qUFdklR9c_jW9tXWzsAnCm99I53PInexnh71r1jMCQV6PKI"/>
+<div class="absolute bottom-6 left-6 flex gap-4">
+<div class="glass-card px-4 py-2 rounded-lg border border-primary/30">
+<p class="font-label-mono text-xs opacity-60">CURRENT STATE</p>
+<p class="font-display-speed text-xl text-tertiary-fixed">SUB-15 READY</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CFOP Section (Bento Grid) -->
+<section class="py-stack-lg px-margin-mobile md:px-gutter max-w-container-max mx-auto">
+<div class="mb-12">
+<h3 class="font-display-speed text-headline-md text-primary dark:text-tertiary-fixed uppercase mb-2">Phương Pháp CFOP Là Gì?</h3>
+<p class="font-label-mono text-on-surface-variant dark:text-on-secondary-fixed-variant">C-F-O-P TECHNICAL SYSTEM DECONSTRUCTION</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="md:col-span-2 glass-card p-stack-md rounded-xl neon-border flex flex-col justify-between min-h-[300px]">
+<div>
+<div class="w-12 h-12 bg-primary/20 rounded-lg flex items-center justify-center mb-6 border border-primary/40">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="layers">layers</span>
+</div>
+<h4 class="font-display-speed text-headline-md mb-2">CROSS</h4>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant">Nền móng tốc độ. Xây dựng dấu cộng ở mặt đáy trong tối đa 8 bước chuyển động.</p>
+</div>
+<div class="font-label-mono text-xs text-primary pt-4 border-t border-outline-variant/20">01 // INITIALIZATION</div>
+</div>
+<div class="glass-card p-stack-md rounded-xl flex flex-col justify-between min-h-[300px]">
+<div>
+<div class="w-12 h-12 bg-tertiary/20 rounded-lg flex items-center justify-center mb-6 border border-tertiary/40">
+<span class="material-symbols-outlined text-tertiary" data-icon="grid_4x4">grid_4x4</span>
+</div>
+<h4 class="font-display-speed text-2xl mb-2">F2L</h4>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant">First Two Layers. Kỹ thuật ghép cặp đỉnh-cạnh để hoàn thiện 2 tầng cùng lúc.</p>
+</div>
+<div class="font-label-mono text-xs text-tertiary pt-4 border-t border-outline-variant/20">02 // CONSOLIDATION</div>
+</div>
+<div class="glass-card p-stack-md rounded-xl flex flex-col justify-between min-h-[300px]">
+<div>
+<div class="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center mb-6 border border-secondary/40">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed-dim" data-icon="texture">texture</span>
+</div>
+<h4 class="font-display-speed text-2xl mb-2">OLL</h4>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant">Orient Last Layer. Xoay hướng toàn bộ mặt vàng chỉ bằng một thuật toán duy nhất.</p>
+</div>
+<div class="font-label-mono text-xs text-secondary pt-4 border-t border-outline-variant/20">03 // ORIENTATION</div>
+</div>
+<div class="md:col-span-4 glass-card p-stack-md rounded-xl flex items-center gap-8 relative overflow-hidden group">
+<div class="z-10 flex-1">
+<h4 class="font-display-speed text-headline-md mb-2">PLL</h4>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant max-w-md">Permute Last Layer. Bước cuối cùng để hoán vị các khối còn lại, hoàn thành khối Rubik. Hệ thống 21 thuật toán chuẩn thi đấu.</p>
+<div class="mt-6 flex gap-2">
+<span class="px-2 py-1 bg-surface-container text-xs font-label-mono rounded">T-PERM</span>
+<span class="px-2 py-1 bg-surface-container text-xs font-label-mono rounded">Y-PERM</span>
+<span class="px-2 py-1 bg-surface-container text-xs font-label-mono rounded">U-PERM</span>
+</div>
+</div>
+<div class="hidden md:block absolute right-[-20px] bottom-[-20px] opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[200px]" data-icon="terminal">terminal</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Roadmap Section -->
+<section class="py-stack-lg bg-surface-container dark:bg-surface-dim">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+<div class="text-center mb-16">
+<h3 class="font-display-speed text-headline-md mb-4 uppercase">Lộ Trình Đào Tạo 6 Buổi</h3>
+<div class="w-24 h-1 bg-primary mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Session 1 -->
+<div class="p-stack-md glass-card border-l-4 border-primary rounded-r-xl">
+<div class="font-label-mono text-primary mb-2">SESSION 01</div>
+<h5 class="font-display-speed text-xl mb-4">Daisy &amp; Cross Initialization</h5>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant text-sm">Thiết lập cấu trúc cơ bản. Tối ưu hóa việc quan sát và thực hiện Cross không cần nhìn (Blind Cross).</p>
+</div>
+<!-- Session 2 -->
+<div class="p-stack-md glass-card border-l-4 border-primary rounded-r-xl">
+<div class="font-label-mono text-primary mb-2">SESSION 02</div>
+<h5 class="font-display-speed text-xl mb-4">Sexy Move &amp; Trigger Mechanics</h5>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant text-sm">Làm chủ các tổ hợp phím tắt cơ bản. Rèn luyện Finger Tricks để đạt tốc độ xoay tối đa.</p>
+</div>
+<!-- Session 3 -->
+<div class="p-stack-md glass-card border-l-4 border-primary rounded-r-xl">
+<div class="font-label-mono text-primary mb-2">SESSION 03</div>
+<h5 class="font-display-speed text-xl mb-4">F2L Pattern Recognition</h5>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant text-sm">Nhận diện 41 trường hợp F2L. Kỹ thuật chèn cặp từ nhiều góc độ khác nhau (Multi-slotting).</p>
+</div>
+<!-- Session 4 -->
+<div class="p-stack-md glass-card border-l-4 border-tertiary rounded-r-xl">
+<div class="font-label-mono text-tertiary mb-2">SESSION 04</div>
+<h5 class="font-display-speed text-xl mb-4">OLL &amp; Sune Algorithm Stack</h5>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant text-sm">Phân tích hệ thống Sune và Anti-Sune. Tối ưu hóa thời gian định hướng mặt trên.</p>
+</div>
+<!-- Session 5 -->
+<div class="p-stack-md glass-card border-l-4 border-tertiary rounded-r-xl">
+<div class="font-label-mono text-tertiary mb-2">SESSION 05</div>
+<h5 class="font-display-speed text-xl mb-4">PLL &amp; Niklas Execution</h5>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant text-sm">Hoàn tất khối Rubik với PLL. Kỹ thuật AUF (Adjust Upper Face) để kết thúc solve tức thì.</p>
+</div>
+<!-- Session 6 -->
+<div class="p-stack-md glass-card border-l-4 border-error rounded-r-xl">
+<div class="font-label-mono text-error mb-2">SESSION 06</div>
+<h5 class="font-display-speed text-xl mb-4">Debug &amp; Speed Mastery</h5>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant text-sm">Phân tích lỗi (Solve Reconstruction). Kiểm tra cuối khóa và thiết lập mục tiêu Sub-20.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Instructor Section -->
+<section class="py-24 px-margin-mobile md:px-gutter max-w-container-max mx-auto overflow-hidden">
+<div class="flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-1/2 relative">
+<div class="absolute inset-0 bg-primary/20 rotate-3 rounded-2xl"></div>
+<img alt="Khoa Trần" class="relative z-10 w-full h-[500px] object-cover rounded-2xl grayscale" data-alt="A portrait of a confident young Vietnamese man with a focused and intelligent expression. He is wearing a minimalist tech-style black hoodie. Behind him is a blurred dark-mode workspace with glowing mechanical keyboards and multiple monitors displaying lines of code and Rubik's cube algorithms. The lighting is low-key with a sharp amber rim light on his profile, creating a cool, expert speedcuber and software engineer persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZiiFnk_E-GdS877YE54Qm5G5_7uyrwgjlbgizu9edNjbu20E55zZ9CtxZQRNP-qU9hAAhKDDs_7vCPMfNTJc9nUdFwKwZ0IdPjSTgoQw88c99uPubRdQEIclvKG3ObQLavWAIqIOkdNpxXUMUsY0gC-nkW8aTCXKsOVSTmGe-d9wr3wJFOZKefQ-PZT5ntBEOYAtjQPNsKrIJtRjnWOt3ZuEDKsavjpNfLRIYcy3Loe9EChIA9QJU0ry3juva64CAR-Ob7B97Hhc"/>
+</div>
+<div class="w-full md:w-1/2">
+<span class="font-label-mono text-tertiary uppercase mb-4 block">Main Instructor</span>
+<h3 class="font-display-speed text-display-lg mb-6">Khoa Trần</h3>
+<div class="flex gap-4 mb-8">
+<span class="bg-surface-container px-3 py-1 rounded font-label-mono text-xs border border-outline-variant">SPEEDCUBER SUB-15</span>
+<span class="bg-surface-container px-3 py-1 rounded font-label-mono text-xs border border-outline-variant">SOFTWARE ENGINEER</span>
+</div>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant mb-8 leading-relaxed">
+                        "Rubik không chỉ là một trò chơi, đó là một bài toán về tối ưu hóa thuật toán và tốc độ xử lý thông tin. Với tư duy của một Kỹ sư Phần mềm, tôi sẽ giúp bạn 'debug' từng bước xoay, xây dựng hệ thống xử lý logic để chinh phục những giới hạn thời gian mà bạn từng nghĩ là không thể."
+                    </p>
+<div class="flex items-center gap-6 p-6 glass-card rounded-xl border border-primary/20">
+<div>
+<p class="font-display-speed text-2xl text-primary dark:text-tertiary-fixed">1,500+</p>
+<p class="font-label-mono text-xs opacity-60">SOLVES LOGGED</p>
+</div>
+<div class="w-[1px] h-10 bg-outline-variant"></div>
+<div>
+<p class="font-display-speed text-2xl text-primary dark:text-tertiary-fixed">12.4s</p>
+<p class="font-label-mono text-xs opacity-60">PERSONAL BEST</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Lead Magnet / CTA Section -->
+<section class="py-24 px-margin-mobile">
+<div class="max-w-4xl mx-auto glass-card p-10 md:p-16 rounded-3xl text-center relative overflow-hidden neon-border">
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-tertiary-container/10 rounded-full blur-[60px]"></div>
+<h3 class="font-display-speed text-headline-md mb-6 uppercase">Quà Tặng Đặc Biệt Cho Học Viên</h3>
+<p class="font-body-lg text-on-surface-variant dark:text-on-secondary-fixed-variant mb-12">Khi tham gia khóa học, bạn sẽ nhận ngay bộ công cụ Speedcuber chuyên nghiệp để bắt đầu hành trình.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+<div class="bg-surface/5 p-8 rounded-2xl border border-outline-variant/10 text-left">
+<span class="material-symbols-outlined text-tertiary mb-4" data-icon="package_2" style="font-variation-settings: 'FILL' 1;">package_2</span>
+<h6 class="font-bold mb-2">Speedcube Rubik 3x3</h6>
+<p class="text-sm opacity-70">Khối Rubik nam châm chuyên dụng, đạt chuẩn thi đấu quốc tế.</p>
+</div>
+<div class="bg-surface/5 p-8 rounded-2xl border border-outline-variant/10 text-left">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="menu_book" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<h6 class="font-bold mb-2">Speedcuber Handbook</h6>
+<p class="text-sm opacity-70">Sổ tay tổng hợp 100+ thuật toán CFOP nâng cao và bảng theo dõi tiến độ.</p>
+</div>
+</div>
+<button class="bg-tertiary-fixed text-on-tertiary-fixed px-10 py-5 rounded-full font-display-speed text-xl font-bold uppercase tracking-tight hover:shadow-[0_0_20px_rgba(231,195,101,0.5)] transition-all">
+                    Đăng Ký Khóa Học Ngay
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-mobile flex flex-col md:flex-row justify-between items-center gap-stack-md bg-surface-container-lowest dark:bg-surface-dim border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col items-center md:items-start gap-2">
+<p class="font-display-speed text-body-lg font-black text-on-surface dark:text-surface-bright uppercase">CUBE MASTERY</p>
+<p class="font-label-mono text-label-mono text-on-surface-variant dark:text-on-secondary-fixed-variant opacity-60">© 2024 Cube Mastery Academy. Solve the Impossible.</p>
+</div>
+<div class="flex gap-6">
+<a class="font-label-mono text-label-mono text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-tertiary-fixed transition-colors cursor-pointer">Privacy</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-tertiary-fixed transition-colors cursor-pointer">Terms</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-tertiary-fixed transition-colors cursor-pointer">Support</a>
+<a class="font-label-mono text-label-mono text-primary dark:text-tertiary-fixed underline cursor-pointer">Coach Login</a>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-4 bg-surface-container dark:bg-surface-dim shadow-[0_-4px_10px_rgba(0,0,0,0.05)] dark:border-t dark:border-outline-variant rounded-t-xl">
+<div class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-4 py-1 active:translate-y-1 transition-all">
+<span class="material-symbols-outlined" data-icon="school" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-label-mono text-[10px] uppercase">Learn</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant active:translate-y-1 transition-all">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-mono text-[10px] uppercase">Roadmap</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant active:translate-y-1 transition-all">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-label-mono text-[10px] uppercase">Timer</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-secondary-fixed-variant active:translate-y-1 transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-mono text-[10px] uppercase">Profile</span>
+</div>
+</nav>
+</body></html>
